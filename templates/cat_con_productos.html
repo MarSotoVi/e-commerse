@@ -1,0 +1,46 @@
+{% load static %}
+
+<!-- Section Categorías Semanales -->
+<section class="py-4" style="background-color: #3e2723;">
+  <div class="container">
+    <div class="row justify-content-center g-4">
+      {% for item in categorias_con_productos %}
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="p-3 text-center" style="background-color: #3e2723; border: 1px solid #fff; border-radius: 10px;">
+
+          <!-- Botón -->
+          <a href="{% url 'ver_productos' item.categoria.id %}" 
+             class="btn btn-outline-warning mb-2"
+             style="transition: all 0.3s ease;">
+            Ver más...
+          </a>
+
+          <!-- Título -->
+          <h4 class="text-white mb-3" style="font-family: 'Oswald', sans-serif; font-weight: 300;">
+            {{ item.categoria.nombre }}
+          </h4>
+
+          <!-- Cuadrícula de productos -->
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; justify-items: center;">
+            {% for producto in item.productos %}
+            <div class="card text-center" style="width: 150px; border: none; overflow: hidden;">
+              <img class="card-img-top"
+                   src="{% if producto.imagen_principal %}{{ producto.imagen_principal.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}"
+                   alt="{{ producto.nombre }}"
+                   style="cursor: pointer; width: 150px; height: 140px; object-fit: cover;"
+                   onclick="abrirDetalleModal('{{ producto.id }}')">
+              <div class="card-body p-0" style="background-color: #3e2723; height: 40px;">
+                <p class="card-text text-white"
+                   style="font-family: 'Oswald', sans-serif; font-size: 1rem; margin:0;">
+                  {{ producto.nombre }}
+                </p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

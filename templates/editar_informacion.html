@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h2>Editar Información</h2>
+  
+  <!-- Contenedor para alert flotante -->
+  <div id="alert-container" class="position-fixed top-0 start-50 translate-middle-x mt-3" 
+       style="z-index: 1055; width: 90%; max-width: 400px;"></div>
+
+  <form id="editar-form" method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="id_username" class="form-label">Nombre de usuario</label>
+      {{ form.username }}
+    </div>
+    <div class="mb-3">
+      <label for="id_email" class="form-label">Correo</label>
+      {{ form.email }}
+    </div>
+    <div class="mb-3">
+      <label for="id_password1" class="form-label">Nueva contraseña</label>
+      {{ form.password1 }}
+    </div>
+    <div class="mb-3">
+      <label for="id_password2" class="form-label">Confirmar contraseña</label>
+      {{ form.password2 }}
+    </div>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" value="" id="mostrarPass">
+      <label class="form-check-label" for="mostrarPass">Mostrar contraseña</label>
+    </div>
+    <input type="submit" class="btn btn-success" value="Guardar cambios">
+    <a href="{% url 'index' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  // Toggle password
+  const togglePass = document.getElementById('mostrarPass');
+  togglePass.addEventListener('change', function() {
+    const p1 = document.getElementById('id_password1');
+    const p2 = document.getElementById('id_password2');
+    if(this.checked){
+      p1.type = 'text';
+      p2.type = 'text';
+    } else {
+      p1.type = 'password';
+      p2.type = 'password';
+    }
+  });
+
+  // AJAX submit
+  const form = document.getElementById('editar-form');
+  const alertContainer = document.getElementById('alert-container');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    fetch("", {
+      method: "POST",
+      body: formData,
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+      },
+      credentials: 'same-origin'
+    })
+    .then(response => response.json())
+    .then(data => {
+      alertContainer.innerHTML = '';
+      if(data.success){
+        const div = document.createElement('div');
+        div.className = 'alert alert-success';
+        div.textContent = data.message;
+        alertContainer.appendChild(div);
+
+        setTimeout(() => {
+          window.location.href = "{% url 'index' %}"; // redirige al index
+        }, 2000);
+      } else {
+        const div = document.createElement('div');
+        div.className = 'alert alert-danger';
+        div.textContent = data.error;
+        alertContainer.appendChild(div);
+
+        setTimeout(() => {
+          div.remove();
+        }, 3000);
+      }
+    })
+    .catch(error => console.error("Error:", error));
+  });
+
+});
+</script>
+{% endblock %}

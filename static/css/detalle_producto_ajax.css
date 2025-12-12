@@ -1,0 +1,39 @@
+
+  .modal-title { font-weight: 700; font-size: 1.5rem; }
+  h6 { font-weight: 600; }
+  .small { font-size: 1rem; font-weight: 330; }
+
+  /* Aseguramos que cada item del carousel pueda posicionar el overlay */
+  #sliderProducto .carousel-item { position: relative; overflow: hidden; }
+
+  /* Botón overlay centrado (play / pause) */
+  .video-overlay-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1050;             /* por encima de controles */
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.85);
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    cursor: pointer;
+  }
+  .video-overlay-btn i { font-size: 1.4rem; }
+
+  /* Reducimos el ancho de los controles del carousel para no tapar el centro */
+  #sliderProducto .carousel-control-prev,
+  #sliderProducto .carousel-control-next {
+    width: 6%;
+  }
+
+  /* Evitar que el overlay tape los controles laterales al hacer hover */
+  #sliderProducto .carousel-control-prev,
+  #sliderProducto .carousel-control-next {
+    pointer-events: auto;
+  }

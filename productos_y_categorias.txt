@@ -1,0 +1,46 @@
+CATEGORÍAS:
+- Cepillo y peineta de pelo
+- Tomatodos
+- Productos de Ducha
+- Lonchera y Tapers
+- Atomizadores y fumigadores
+- Articulos de cocina
+- Percheros
+- Varios
+- burlets
+
+PRODUCTOS:
+- Tomatodo sport | Precio: 85.0 Bs | Stock: 15 | Categoría: Tomatodos | Estado: True
+- Lonchera termica de 2 pisos | Precio: 55.0 Bs | Stock: 15 | Categoría: Lonchera y Tapers | Estado: True
+- Cepillo Flexible Antifriz | Precio: 45.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Cepillo Desenredante Flexible | Precio: 35.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Cepillo Redondo sin Puntas | Precio: 18.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Cepillo Wet Ovalado | Precio: 28.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Cepillo Brush Ceramica | Precio: 18.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Cepillo Rectangulo con Cerdas Suaves | Precio: 25.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Cepilllo con Cerdas de Nailon y Jabali | Precio: 35.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Cepillo de Madera de Bambu | Precio: 48.0 Bs | Stock: 5 | Categoría: Cepillo y peineta de pelo | Estado: True
+- Tomatodo Termico con Tapa a Rosca | Precio: 85.0 Bs | Stock: 5 | Categoría: Tomatodos | Estado: True
+- Vasos Termicos | Precio: 78.0 Bs | Stock: 5 | Categoría: Tomatodos | Estado: True
+- Vaso de acero inoxidable. | Precio: 65.0 Bs | Stock: 5 | Categoría: Tomatodos | Estado: True
+- Vaso de Acero inoxidable de 500 ml. | Precio: 75.0 Bs | Stock: 5 | Categoría: Tomatodos | Estado: True
+- Esponja Cerda Sintetica | Precio: 15.0 Bs | Stock: 5 | Categoría: Productos de Ducha | Estado: True
+- Esponja de Espuma de Poliuretano. | Precio: 18.0 Bs | Stock: 5 | Categoría: Productos de Ducha | Estado: True
+- Esponja de Fibra de Celulosa. | Precio: 20.0 Bs | Stock: 5 | Categoría: Productos de Ducha | Estado: True
+- Esponja doble cara | Precio: 15.0 Bs | Stock: 5 | Categoría: Productos de Ducha | Estado: True
+- Gorro de Ducha Impermiable. | Precio: 10.0 Bs | Stock: 5 | Categoría: Productos de Ducha | Estado: True
+- Gorro de Satin | Precio: 38.0 Bs | Stock: 5 | Categoría: Productos de Ducha | Estado: True
+- Gorro de Microfibra para Secado de Cabello | Precio: 12.0 Bs | Stock: 5 | Categoría: Productos de Ducha | Estado: True
+- Gorro de Plastico para Ducha | Precio: 5.0 Bs | Stock: 10 | Categoría: Productos de Ducha | Estado: True
+- Lonchera Apiable con Compartimentos | Precio: 75.0 Bs | Stock: 5 | Categoría: Lonchera y Tapers | Estado: True
+- Lonchera 3 Pisos Portatil | Precio: 75.0 Bs | Stock: 5 | Categoría: Lonchera y Tapers | Estado: True
+- Lonchera termica 3 divisiones. | Precio: 55.0 Bs | Stock: 5 | Categoría: Lonchera y Tapers | Estado: True
+- Lonchera Infantil con Vaso. | Precio: 48.0 Bs | Stock: 5 | Categoría: Lonchera y Tapers | Estado: True
+- Vienda Termica de 4 pisos. | Precio: 150.0 Bs | Stock: 5 | Categoría: Lonchera y Tapers | Estado: True
+- Taper Infantil con divisiones | Precio: 45.0 Bs | Stock: 5 | Categoría: Lonchera y Tapers | Estado: True
+- Encendedores a gas. | Precio: 15.0 Bs | Stock: 5 | Categoría: Articulos de cocina | Estado: True
+- Encendor Electrico. | Precio: 25.0 Bs | Stock: 5 | Categoría: Articulos de cocina | Estado: True
+- Mandil de Cocina. | Precio: 35.0 Bs | Stock: 5 | Categoría: Articulos de cocina | Estado: True
+- Base de Bambu | Precio: 25.0 Bs | Stock: 5 | Categoría: Articulos de cocina | Estado: True
+- Fumigardor de 2 litros. | Precio: 55.0 Bs | Stock: 5 | Categoría: Atomizadores y fumigadores | Estado: True
+- Fumigador Naranja 2 Litros. | Precio: 48.0 Bs | Stock: 2 | Categoría: Atomizadores y fumigadores | Estado: True

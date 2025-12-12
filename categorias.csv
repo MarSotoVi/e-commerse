@@ -1,0 +1,10 @@
+id,nombre,semanal,imagen,padre
+1,Cepillo y peineta de pelo,True,/media/categorias/ed.jpg,
+2,Tomatodos,True,/media/categorias/tomatodos_7hCHG4n.jpeg,
+3,Productos de Ducha,True,/media/categorias/esponaj_hLO5bFc.webp,
+4,Lonchera y Tapers,False,/media/categorias/tapers.webp,
+9,Atomizadores y fumigadores,False,/media/categorias/atomizadores.webp,
+10,Articulos de cocina,False,/media/categorias/artcocina.jpeg,
+11,Percheros,False,/media/categorias/percherps.webp,
+12,Varios,False,/media/categorias/productos_varios.jpg,
+21,burlets,False,/media/categorias/a1.png,

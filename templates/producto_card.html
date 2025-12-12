@@ -1,0 +1,62 @@
+<div class="col-6  col-3 col-md-4 col-lg-3">
+  <div class="card h-100 position-relative" data-aos="flip-left">
+    <!-- Badge de oferta -->
+    {% if producto.esta_oferta %}
+    <span class="position-absolute top-0 start-0 m-2 badge bg-warning text-dark">
+      OFERTA
+    </span>
+    {% endif %}
+
+    <!-- Imagen con cambio al pasar el cursor -->
+    <img class="card-img-top img-hover" 
+         src="{{ producto.imagen_principal.url }}" 
+         data-hover="{{ producto.imagen_secundaria.url }}" 
+         alt="{{ producto.nombre }}"
+         style="height: 250px; object-fit: cover; width: 100%;">
+
+    <div class="card-body text-center">
+      <h5 class="card-title">{{ producto.nombre }}</h5>
+      
+      <!-- Precio con oferta -->
+      {% if producto.esta_oferta %}
+        <p class="card-text mb-1">
+          <span class="text-muted text-decoration-line-through">Bs{{ producto.precio }}</span>
+        </p>
+        <p class="card-text fw-bold text-warning">Bs{{ producto.precio_oferta }}</p>
+      {% else %}
+        <p class="card-text fw-bold">Bs{{ producto.precio }}</p>
+      {% endif %}
+
+      <!-- Botones -->
+      <div class="d-flex justify-content-center gap-2">
+
+        <!-- Ver producto -->
+<button 
+  class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1"
+  onclick="abrirDetalleModal('{{ producto.id }}')">
+  <i class="bi bi-eye"></i> 
+  <span class="d-none d-md-inline">Ver producto</span>
+</button>
+
+<!-- Agregar al carrito -->
+<button 
+  class="btn btn-warning btn-sm d-flex align-items-center gap-1"
+  onclick="abrirCarritoModal('{{ producto.id }}')">
+  <i class="bi bi-cart-plus"></i> 
+  <span class="d-none d-md-inline">Agregar</span>
+</button>
+
+{% if user.is_authenticated %}
+<button 
+  class="btn btn-info btn-sm d-flex align-items-center gap-1"
+  onclick="abrirChatModal('{{ producto.id }}')">
+  <i class="bi bi-robot"></i> 
+  <span class="d-none d-md-inline">Chat IA</span>
+</button>
+
+{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+

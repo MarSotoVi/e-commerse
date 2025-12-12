@@ -1,0 +1,48 @@
+
+/* css de layout.html */
+.promo-section {
+  background-color: #000; /* fondo negro */
+  color: #fff;
+}
+
+.promo-text {
+  padding: 60px;
+}
+
+.promo-subtitle {
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+
+.promo-title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.promo-title em {
+  font-style: italic;
+  color: #f5d0d0; /* color especial para resaltar */
+}
+
+.promo-desc {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #ddd;
+  max-width: 400px;
+}
+
+.promo-img img {
+  width: 300px;
+  height: 450px;
+  object-fit: cover;
+}
+
+
+
+
+
+
+

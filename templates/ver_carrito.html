@@ -1,0 +1,58 @@
+{% extends 'base.html' %} 
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4 splitting"  data-splitting="chars">🛒 Mi carrito de compras</h2>
+    <style>
+  .splitting .char {
+  display: inline-block;
+  animation: slide-in 0.8s cubic-bezier(.5, 0, .5, 1) both;
+  animation-delay: calc(60ms * var(--char-index));
+  color: #fff;
+  text-shadow: 2px 2px 4px #080100, 4px 4px 8px #3e2a03;
+  font-weight: bold;
+}
+
+/* Animación */
+@keyframes slide-in {
+  from {
+    transform: translateY(-1em) rotate(-0.5turn) scale(0.5);
+    opacity: 0;
+  }
+}
+
+    </style>
+    {% if productos_carrito %}
+    {% for item in productos_carrito %}
+    <div class="d-flex align-items-center mb-3 carrito-item" data-producto-id="{{ item.producto.id }}">
+        <img src="{{ item.producto.imagen_principal.url }}" class="me-2 rounded" width="70" alt="{{ item.producto.nombre }}">
+
+        <div class="flex-grow-1">
+            <p class="mb-1">{{ item.producto.nombre }}</p>
+            <small>Bs<span class="precio-unitario">{{ item.producto.precio_final }}</span></small>
+        </div>
+
+        <input type="number" class="form-control cantidad-input"
+               value="{{ item.cantidad }}" 
+               min="1" 
+               max="{{ item.producto.stock }}"
+               style="width:70px;">
+        <span class="subtotal">{{ item.subtotal }}</span>
+        <button class="btn btn-sm btn-danger eliminar-item">Eliminar producto ×</button>
+    </div>
+    {% endfor %}
+
+    <hr>
+    <p class="fw-bold fs-5">Total estimado: Bs <span id="total-estimado">{{ total_carrito }}</span></p>
+
+    <button class="btn btn-success w-100" id="btn-pedir" data-url="{% url 'pedir_compra' %}">
+      Pedir
+    </button>
+
+{% else %}
+    <div class="alert alert-info text-center splitting"  data-splitting="chars">
+        Tu carrito está vacío 🛍️
+    </div>
+{% endif %}
+
+</div>
+{% endblock %}

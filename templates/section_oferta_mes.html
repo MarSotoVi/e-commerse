@@ -1,0 +1,34 @@
+
+<section class="ofertas-mes py-5" id="ofertas">
+  <div class="container ">
+    <h2 class="mb-4 text-center splitting" data-splitting="chars">
+  Ofertas del Mes
+</h2>
+<style>
+  .splitting .char {
+  display: inline-block;
+  animation: slide-in 0.8s cubic-bezier(.5, 0, .5, 1) both;
+  animation-delay: calc(60ms * var(--char-index));
+  color: #fff;
+  text-shadow: 2px 2px 4px #080100, 4px 4px 8px #3e2a03;
+  font-weight: bold;
+}
+
+/* Animación */
+@keyframes slide-in {
+  from {
+    transform: translateY(-1em) rotate(-0.5turn) scale(0.5);
+    opacity: 0;
+  }
+}
+
+</style>
+   
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+      {% for p in productos_oferta %}
+        {% include 'producto_card.html' with producto=p %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

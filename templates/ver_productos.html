@@ -1,0 +1,374 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contenidos %}
+
+<style>
+  /* 🔹 Evita que Isotope deforme los cards */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.grid .game-item {
+  flex: 0 0 auto;
+  width: calc(16.66% - 10px); /* 6 columnas aprox (lg) */
+  margin: 5px;
+}
+
+@media (max-width: 992px) {
+  .grid .game-item {
+    width: calc(25% - 10px); /* 4 columnas */
+  }
+}
+
+@media (max-width: 768px) {
+  .grid .game-item {
+    width: calc(33.33% - 10px); /* 3 columnas */
+  }
+}
+
+</style>
+<div class="container mt-4">
+  <h2 class="mb-4">{{ categoria.nombre|title }}</h2>
+  <div class="container mb-4">
+    <input type="text" id="search-input" class="form-control" placeholder="Buscar...">
+  </div>
+  <!-- Keywords / etiquetas específicas por categoría -->
+  {% if opciones_filtro.nombres %}
+  <div class="mb-3 d-flex flex-wrap gap-2" id="keywords-container">
+    {% for kw in opciones_filtro.nombres %}
+      <button class="btn btn-sm btn-outline-secondary keyword-btn " data-keyword="{{ kw }}">{{ kw|title }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+ 
+
+    <!-- 🔹 xs=3, md=4, lg=6 -->
+    <div class="row row-cols-3 row-cols-md-4 row-cols-lg-6 g-3 grid">
+  {% for p in productos %}
+      <div class="col game-item"
+          data-name="{{ p.nombre|lower }}"
+          data-desc="{{ p.descripcion|lower }}"
+          data-price="{{ p.precio }}"
+          data-price-oferta="{{ p.precio_oferta }}">
+          
+        <div class="card h-100 position-relative shadow-sm" style="border-radius: 0.8rem; max-width: 180px; margin: auto;">
+          
+          {% if p.esta_oferta %}
+          <span class="position-absolute top-0 start-0 m-1 badge bg-warning text-dark">OFERTA</span>
+          {% endif %}
+          
+          <img class="card-img-top img-hover"
+              src="{% if p.imagen_principal %}{{ p.imagen_principal.url }}{% else %}{% static 'img/portada.png' %}{% endif %}"
+              {% if p.imagen_secundaria %}data-hover="{{ p.imagen_secundaria.url }}"{% endif %}
+              alt="{{ p.nombre }}"
+              style="height:180px; object-fit:contain; border-top-left-radius:0.8rem; border-top-right-radius:0.8rem;">
+
+          <div class="card-body text-center p-2">
+            <h6 class="card-title mb-1">{{ p.nombre }}</h6>
+            {% if p.esta_oferta %}
+              <p class="card-text mb-0 small text-muted text-decoration-line-through">Bs. {{ p.precio }}</p>
+              <p class="card-text fw-bold text-warning mb-2">Bs. {{ p.precio_oferta }}</p>
+            {% else %}
+              <p class="card-text fw-bold mb-2">Bs. {{ p.precio }}</p>
+            {% endif %}
+
+            <div class="d-flex justify-content-center gap-1">
+              <button class="btn btn-outline-primary btn-sm" onclick="abrirDetalleModal('{{ p.id }}')">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-warning btn-sm" onclick="abrirCarritoModal('{{ p.id }}')">
+                <i class="bi bi-cart-plus"></i>
+              </button>
+              {% if user.is_authenticated %}
+              <button 
+                class="btn btn-info btn-sm d-flex align-items-center gap-1"
+                onclick="abrirChatModal('{{ producto.id }}')">
+                <i class="bi bi-robot"></i> 
+                <span class="d-none d-md-inline">Chat IA</span>
+              </button>
+              {% endif %}
+            </div>
+          </div>
+
+        </div>
+      </div>
+  {% endfor %}
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+
+
+<script>
+  
+document.addEventListener("DOMContentLoaded", function () {
+  const gridElem = document.querySelector('.grid');
+  if (!gridElem) return;
+
+  let grid; // variable global de Isotope
+
+  // Inicializar Isotope
+  function initIsotope() {
+    if (grid) grid.destroy();
+    grid = new Isotope(gridElem, {
+      itemSelector: '.game-item',
+      layoutMode: 'fitRows'
+    });
+  }
+
+  // Inicializamos Isotope cuando las imágenes cargan
+  imagesLoaded(gridElem, initIsotope);
+
+  // Función para reaplicar eventos a los botones de cada item
+  function aplicarEventosBotones(container = gridElem) {
+    container.querySelectorAll('[onclick^="abrirDetalleModal"]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const id = this.getAttribute('onclick').match(/'(\d+)'/)[1];
+        abrirDetalleModal(id);
+      });
+    });
+    container.querySelectorAll('[onclick^="abrirCarritoModal"]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const id = this.getAttribute('onclick').match(/'(\d+)'/)[1];
+        abrirCarritoModal(id);
+      });
+    });
+    container.querySelectorAll('[onclick^="abrirChatModal"]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const id = this.getAttribute('onclick').match(/'(\d+)'/)[1];
+        abrirChatModal(id);
+      });
+    });
+  }
+
+  // Aplicar eventos al cargar la página
+  aplicarEventosBotones();
+
+  // --- BUSCADOR EN TIEMPO REAL ---
+  const searchInput = document.getElementById('search-input');
+  searchInput?.addEventListener('input', function () {
+    const filterValue = this.value.toLowerCase();
+    if (!grid) return;
+
+    grid.arrange({
+      filter: function () {
+        const name = (this.dataset.name || '').toLowerCase();
+        const desc = (this.dataset.desc || '').toLowerCase();
+        const price = String(this.dataset.price || '').toLowerCase();
+        const priceOferta = String(this.dataset.priceOfertas || '').toLowerCase();
+        return name.includes(filterValue) || desc.includes(filterValue) || price.includes(filterValue) || priceOferta.includes(filterValue);
+      }
+    });
+  });
+
+  // --- FILTRO KEYWORDS ---
+  const selectedKeywords = new Set();
+  document.getElementById('keywords-container')?.addEventListener('click', function(e){
+    const btn = e.target.closest('.keyword-btn');
+    if(!btn) return;
+
+    const kw = btn.dataset.keyword;
+    if(selectedKeywords.has(kw)){
+      selectedKeywords.delete(kw);
+      btn.classList.remove('btn-primary', 'active');
+      btn.classList.add('btn-outline-secondary');
+    } else {
+      selectedKeywords.add(kw);
+      btn.classList.remove('btn-outline-secondary');
+      btn.classList.add('btn-primary', 'active');
+    }
+
+    const params = new URLSearchParams();
+    selectedKeywords.forEach(k => params.append('keyword', k));
+    const searchVal = searchInput?.value.trim();
+    if(searchVal) params.set('nombre', searchVal);
+
+    fetch(window.location.pathname + '?' + params.toString(), {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => {
+      gridElem.innerHTML = data.html;
+      imagesLoaded(gridElem, function() {
+        initIsotope();
+        aplicarEventosBotones(); // 🔹 reaplicamos eventos a los botones
+      });
+    });
+  });
+
+  // --- CARGAR MÁS ---
+  document.addEventListener('click', function(e){
+    const btn = e.target.closest('#btn-load-more');
+    if(!btn) return;
+
+    const next = btn.dataset.nextPage;
+    if(!next) return;
+
+    const params = new URLSearchParams();
+    selectedKeywords.forEach(k => params.append('keyword', k));
+    const searchVal = searchInput?.value.trim();
+    if(searchVal) params.set('nombre', searchVal);
+    params.set('page', next);
+
+    fetch(window.location.pathname + '?' + params.toString(), {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => {
+      const container = document.createElement('div');
+      container.innerHTML = data.html;
+      const newItems = container.querySelectorAll('.game-item');
+
+      newItems.forEach(it => gridElem.appendChild(it));
+      aplicarEventosBotones(gridElem); // reaplicamos eventos a los nuevos items
+
+      const newLoad = container.querySelector('#btn-load-more');
+      const oldBtn = document.querySelector('#btn-load-more');
+      if(newLoad){
+        oldBtn?.setAttribute('data-next-page', newLoad.dataset.nextPage);
+      } else {
+        oldBtn?.remove();
+      }
+
+      imagesLoaded(gridElem, function(){
+        grid.appended(newItems);
+        grid.layout();
+      });
+    });
+  });
+});
+</script>
+
+
+
+<!-- 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let gridElem = document.querySelector('.grid');
+  if (!gridElem) return;
+
+  let grid; // variable global de Isotope
+
+  // Inicializar isotope una sola vez
+  function initIsotope() {
+    if (grid) grid.destroy();
+    grid = new Isotope(gridElem, {
+      itemSelector: '.game-item',
+      layoutMode: 'fitRows'
+    });
+  }
+
+  // Cuando las imágenes cargan, inicializamos
+  imagesLoaded(gridElem, initIsotope);
+
+  // --- BUSCADOR EN TIEMPO REAL ---
+  const searchInput = document.getElementById('search-input');
+  searchInput?.addEventListener('input', function () {
+    const filterValue = this.value.toLowerCase();
+
+    if (!grid) return;
+    grid.arrange({
+      filter: function () {
+        const name = (this.dataset.name || '').toLowerCase();
+        const desc = (this.dataset.desc || '').toLowerCase();
+        const price = String(this.dataset.price || '').toLowerCase();
+        const priceOferta = String(this.dataset.priceOferta || '').toLowerCase();
+
+        return (
+          name.includes(filterValue) ||
+          desc.includes(filterValue) ||
+          price.includes(filterValue) ||
+          priceOferta.includes(filterValue)
+        );
+      }
+    });
+  });
+
+  // --- FILTRO KEYWORDS ---
+  const selectedKeywords = new Set();
+  document.getElementById('keywords-container')?.addEventListener('click', function(e){
+    const btn = e.target.closest('.keyword-btn');
+    if(!btn) return;
+    const kw = btn.dataset.keyword;
+    if(selectedKeywords.has(kw)){
+      selectedKeywords.delete(kw);
+      btn.classList.remove('btn-primary', 'active');
+      btn.classList.add('btn-outline-secondary');
+    } else {
+      selectedKeywords.add(kw);
+      btn.classList.remove('btn-outline-secondary');
+      btn.classList.add('btn-primary', 'active');
+    }
+
+    // Combinar búsqueda + filtros
+    const params = new URLSearchParams();
+    selectedKeywords.forEach(k => params.append('keyword', k));
+    const searchVal = searchInput?.value.trim();
+    if(searchVal) params.set('nombre', searchVal);
+
+    fetch(window.location.pathname + '?' + params.toString(), {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => {
+      gridElem.innerHTML = data.html;
+
+      // Re-inicializamos correctamente
+      imagesLoaded(gridElem, function(){
+        initIsotope();
+      });
+    });
+  });
+
+  // --- CARGAR MÁS ---
+  document.addEventListener('click', function(e){
+    const btn = e.target.closest('#btn-load-more');
+    if(!btn) return;
+
+    const next = btn.dataset.nextPage;
+    if(!next) return;
+
+    const params = new URLSearchParams();
+    selectedKeywords.forEach(k => params.append('keyword', k));
+    const searchVal = searchInput?.value.trim();
+    if(searchVal) params.set('nombre', searchVal);
+    params.set('page', next);
+
+    fetch(window.location.pathname + '?' + params.toString(), {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => {
+      const container = document.createElement('div');
+      container.innerHTML = data.html;
+      const newItems = container.querySelectorAll('.game-item');
+
+      newItems.forEach(it => gridElem.appendChild(it));
+
+      // Actualizar botón load more
+      const newLoad = container.querySelector('#btn-load-more');
+      const oldBtn = document.querySelector('#btn-load-more');
+      if(newLoad){
+        oldBtn?.setAttribute('data-next-page', newLoad.dataset.nextPage);
+      } else {
+        oldBtn?.remove();
+      }
+
+      // Recolocar items nuevos sin destruir el grid
+      imagesLoaded(gridElem, function(){
+        grid.appended(newItems);
+        grid.layout();
+      });
+    });
+  });
+});
+</script>
+ -->
+{% endblock %}

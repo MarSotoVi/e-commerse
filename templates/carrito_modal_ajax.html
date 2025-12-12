@@ -1,0 +1,48 @@
+<div class="modal-body px-4" id="contenidoCarritoModal">  
+
+  {% for item in productos_carrito %}
+  <div class="d-flex align-items-center justify-content-between mb-3 carrito-item"
+       data-producto-id="{{ item.producto.id }}">
+
+    <img src="{{ item.producto.imagen_principal.url }}"
+         class="rounded me-3"
+         alt="{{ item.producto.nombre }}"
+         width="70" height="70"
+         style="object-fit: cover;">
+
+    <div class="flex-grow-1 me-3">
+      <p class="mb-1 fw-semibold">{{ item.producto.nombre }}</p>
+      <small class="text-muted">Bs<span class="precio-unitario">{{ item.producto.precio_final }}</span></small>
+
+      <div class="d-flex align-items-center mt-2 gap-2">
+  <label class="mb-0">Cant:</label>
+  <span class="cantidad">{{ item.cantidad }}</span>
+</div>
+
+      <p class="mt-2 mb-0 fw-bold">
+        Subtotal: Bs<span class="subtotal">{{ item.subtotal }}</span>
+      </p>
+    </div>
+
+    <button class="btn btn-sm btn-danger eliminar-item">Eliminar producto
+      <i class="bi bi-trash"></i>
+    </button>
+  </div>
+  {% empty %}
+    <p>Tu carrito está vacío.</p>
+  {% endfor %}
+
+  <hr>
+
+  
+
+  <p class="fw-bold fs-5">
+    Total: Bs<span id="total-estimado">{{ total_carrito }}</span>
+  </p>
+
+  <a href="{% url 'ver_carrito' %}" class="btn btn-primary w-100 mb-2">
+    Ver carrito
+  </a>
+
+
+</div>

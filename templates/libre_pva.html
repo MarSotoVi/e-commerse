@@ -1,0 +1,302 @@
+{% load static %}
+<style>
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/oswald/Oswald-VariableFont_wght.ttf') format('truetype');
+    font-weight: 200 700;
+    font-style: normal;
+}
+
+body {
+    background: #f2f2f2;
+}
+
+/* Div principal con borde degradado hacia afuera */
+.rectangular-div {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    margin: 40px auto;
+    max-width: 1300px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    
+    /* Difuminado hacia afuera: sombra con colores café a naranja */
+    box-shadow: 0 0 20px 5px rgba(139,69,19,0.5),   /* café */
+                0 0 40px 10px rgba(255,165,0,0.4),  /* naranja */
+                0 0 60px 15px rgba(255,140,0,0.3);  /* naranja más suave */
+}
+
+/* Botones */
+.squares {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.squares .btn {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    border-radius: 15px;
+    padding: 15px 25px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.squares .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Botones con emojis */
+.btn-1::before { content: "⚠️ "; }
+.btn-2::before { content: "📦 "; }
+.btn-3::before { content: "✅ "; }
+
+/* Texto adicional */
+.right-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #333;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="rectangular-div" data-aos="zoom-in-up">
+    <div class="squares" data-aos="zoom-in-up">
+        <button type="button" class="btn btn-outline-dark btn-1" data-bs-toggle="modal" data-bs-target="#modal1" data-aos="fade-up"
+     data-aos-duration="3000">
+            Daños que causa el plástico PVA
+        </button>
+        <button type="button" class="btn btn-outline-dark btn-2" data-bs-toggle="modal" data-bs-target="#modal2" data-aos="fade-up"
+     data-aos-duration="3000">
+            Tipos de plásticos
+        </button>
+        <button type="button" class="btn btn-outline-dark btn-3" data-bs-toggle="modal" data-bs-target="#modal3" data-aos="fade-up"
+     data-aos-duration="3000">
+            Beneficios de plásticos sin PVA
+        </button>
+        <button type="button" class="btn btn-outline-dark btn-3" data-bs-toggle="modal" data-bs-target="#modal4" data-aos="fade-up"
+     data-aos-duration="3000">
+            Tomatodos sin PVA
+        </button>
+    </div>
+
+    
+</div>
+
+<div class="modal fade" id="modal1" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-lg"> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modal1Label">Daños que causa el plástico PVA (alcohol polivinílico)</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center mb-3">
+          <img src="{% static 'img/pva2.jpg' %}" class="img-fluid rounded" alt="Tomatodos sin PVA" style="max-width: 400px;">
+        </div>
+        <p>
+          El PVA (también llamado PVOH) es un polímero sintético soluble en agua, usado frecuentemente en cápsulas de detergentes (lavado y lavavajillas) y en recubrimientos especiales.  
+          Aunque se disuelve en agua, su degradación completa no está garantizada, y parte del material puede persistir como microplástico.  
+        </p>
+        <p>
+          Un estudio sugiere que más del 75 % del PVA usado puede persistir como microplástico en vías fluviales y suelos tras su uso en detergentes. 
+          En otro trabajo, se evaluó la toxicidad de plásticos solubles como PVA, encontrando riesgos potenciales para organismos acuáticos.
+        </p>
+        <p><strong>Algunos daños potenciales identificados incluyen:</strong></p>
+        <ul>
+          <li>
+            <strong>Contaminación de aguas:</strong> fragmentos o cadenas incompletas pueden escapar al sistema de tratamiento de aguas y llegar a ríos, lagos o mares.
+          </li>
+          <li>
+            <strong>Acumulación en organismos acuáticos:</strong> algunos estudios indican efectos en crecimiento y desarrollo de peces y anfibios al exponerse a pequeñas cantidades de PVA. 
+          </li>
+          <li>
+            <strong>Interacción con contaminantes químicos:</strong> aunque PVA es hidrofílico (menos propenso a adsorber metales pesados), podría actuar como vector para otras moléculas orgánicas. 
+          </li>
+          <li>
+            <strong>Riesgo para salud humana:</strong> aunque muchos estudios concluyen que el PVA no es tóxico en cantidades pequeñas, la exposición crónica o combinada con otros contaminantes no está completamente estudiada.
+          </li>
+          <li>
+            <strong>Sesgos en estudios y requerimiento de pruebas:</strong> hay peticiones para que organismos reguladores exijan pruebas de toxicidad del PVA, pues muchas afirmaciones provienen de la industria. 
+          </li>
+        </ul>
+        <p>
+          Además, investigaciones más recientes han explorado métodos avanzados (como cavitación) para degradar cadenas de PVA y bajar su masa molecular, pero estos procesos se desarrollan más en laboratorio que en escalas reales.  
+        </p>
+        <p>
+          En resumen: aunque el PVA disuelve en agua, no garantiza degradación total ni inocuidad absoluta. Su uso en productos como envoltorios solubles debe evaluarse con precaución, especialmente si terminan en entornos naturales.
+        </p>
+        <p class="small text-muted">
+          <strong>Fuente(s) confiable(s):</strong><br>
+          • Artículo divulgativo sobre PVA y su impacto ambiental:  
+  👉 <a href="https://www.blueland.com/articles/what-is-pva-and-its-impact-on-the-environment?srsltid=AfmBOop218qV3XC_lHyDCsbRC9n6WhmAxTC9wxgcA-SUTBDmN3mnr_Sl&utm_source=chatgpt.com" target="_blank">https://www.blueland.com/articles/what-is-pva-and-its-impact-on-the-environment/</a><br>
+  • Estudio sobre persistencia de PVA en aguas residuales:  
+  👉 <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8199957/" target="_blank">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8199957/</a><br>
+  • Revisión científica sobre toxicidad y microplásticos de PVA:  
+  👉 <a href="https://www.sciencedirect.com/science/article/abs/pii/S0166445X22001266" target="_blank">https://www.sciencedirect.com/science/article/abs/pii/S0166445X22001266</a><br>
+        </p>
+      </div>
+    </div>
+  </div>
+</div> 
+
+
+<div class="modal fade" id="modal2" tabindex="-1" aria-labelledby="modal2Label" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modal2Label">Tipos de plásticos (y su uso en envases alimentarios)</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Los plásticos usados en envases y productos cotidianos se clasifican según su estructura química y reciclabilidad. Una clasificación común es el “código de resina” (7 tipos).  
+        </p>
+        <ul>
+          <li><strong>1 – PET (Tereftalato de polietileno)</strong>: muy usado en botellas de bebida y envases de alimentos; reciclable y de uso seguro si el reciclado está bien gestionado.</li>
+          <li><strong>2 – HDPE (Polietileno de alta densidad)</strong>: rígido y resistente; usado para envases, contenedores, bidones.</li>
+          <li><strong>3 – PVC (Policloruro de vinilo)</strong>: versátil, puede ser rígido o flexible; usado en empaques, tuberías, revestimientos; puede contener aditivos riesgosos.</li>
+          <li><strong>4 – LDPE (Polietileno de baja densidad)</strong>: flexible, usado en bolsas, envoltorios delgados.</li>
+          <li><strong>5 – PP (Polipropileno)</strong>: resistente al calor, usado en tapas, envases, utensilios plásticos.</li>
+          <li><strong>6 – PS (Poliestireno)</strong>: rígido o en espuma; usado en vasos plásticos, empaques “espuma”.</li>
+          <li><strong>7 – Otros / Misceláneos</strong>: incluye bioplásticos (PLA, PHA), policarbonato, mezclas y resinas especiales.</li>
+        </ul>
+        <p>
+          Otra distinción importante es entre:
+        </p>
+        <ul>
+          <li><strong>Termoplásticos</strong>: pueden fundirse y reciclarse (como PET, PP, LDPE).</li>
+          <li><strong>Termoestables</strong>: una vez curados no pueden fundirse de nuevo (uso más limitado en envases alimentarios).</li>
+        </ul>
+        <p>
+          En el contexto de plásticos “para tomar” (bebidas, botellas, envases de líquidos), algunos polímeros seguros y utilizados comúnmente incluyen PET y PP, mientras que bioplásticos como el PLA también se exploran como alternativas cuando se busca menor impacto ambiental.
+        </p>
+        <p class="small text-muted">
+          <strong>Fuente(s) confiable(s):</strong><br>
+          • Clasificación de plásticos y código de resina (RIC):  
+          👉 <a href="https://www.plasticsforchange.org/blog/different-types-of-plastic" target="_blank">https://www.plasticsforchange.org/blog/different-types-of-plastic</a><br>
+          • Diferencia entre termoplásticos y termoestables:  
+          👉 <a href="https://www.azom.com/article.aspx?ArticleID=23894" target="_blank">https://www.azom.com/article.aspx?ArticleID=23894</a><br>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modal3Label">Beneficios de plásticos sin PVA y alternativas sostenibles</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center mb-3">
+          <img src="{% static 'img/pva.jpg' %}" class="img-fluid rounded" alt="Tomatodos sin PVA" style="max-width: 400px;">
+        </div>
+        <p>
+          Cuando evitamos el uso del PVA en envases solubles, podemos reducir riesgos ambientales y optar por materiales más controlables y confiables. A continuación, algunos beneficios y alternativas:
+        </p>
+        <ul>
+          <li>
+            <strong>Menor riesgo de microplásticos no degradados:</strong> al emplear materiales que se degradan completamente bajo condiciones definidas, disminuye la posibilidad de residuos persistentes.
+          </li>
+          <li>
+            <strong>Alternativas compostables o biodegradables:</strong> los bioplásticos como el PLA (ácido poliláctico) ofrecen degradación bajo condiciones controladas.
+          </li>
+          <li>
+            <strong>Reducción de carga en plantas de tratamiento:</strong> menos polímeros solubles significa menos residuos finos que puedan evadir filtros en estaciones de tratamiento.
+          </li>
+          <li>
+            <strong>Transparencia y trazabilidad de materiales:</strong> elegir envases con materiales bien definidos facilita su reciclaje y manejo correcto.
+          </li>
+          <li>
+            <strong>Menor emisiones de CO₂ (potencial):</strong> el PLA, al originarse en biomasa, puede generar un balance de carbono más favorable que plásticos fósiles.
+          </li>
+          <li>
+            <strong>Ausencia de residuos microplásticos en degradación adecuada:</strong> estudios recientes señalan que, bajo condiciones óptimas, el PLA puede degradarse completamente a biomasa, agua y CO₂ sin dejar microplásticos residuales. 
+          </li>
+        </ul>
+        <p>
+          <strong>Consideraciones importantes:</strong>  
+          No todas las condiciones ambientales permiten la degradación completa del PLA u otros bioplásticos; muchos requieren compostaje industrial (temperaturas altas, humedad controlada). 
+          Además, estudios recientes advierten que ciertos bioplásticos basados en almidón podrían tener efectos tóxicos a largo plazo al degradarse en organismos modelo, por lo que no son automáticamente seguros. 
+        </p>
+        <p>
+          En conjunto, al evitar el PVA y optar por materiales más estudiados y con ciclo de vida claro, se promueve una estrategia más segura y sostenible para envases y envoltorios solubles.
+        </p>
+        <p class="small text-muted">
+          • Bioplásticos como PLA y su degradación controlada:  
+  👉 <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8198026/" target="_blank">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8198026/</a><br>
+  • Degradación completa de PLA sin microplásticos residuales:  
+  👉 <a href="https://www.plasticstoday.com/biopolymers/bioplastics-new-developments-expand-use-of-pla-study-confirms-no-microplastics-left-behind" target="_blank">https://www.plasticstoday.com/biopolymers/bioplastics-new-developments-expand-use-of-pla-study-confirms-no-microplastics-left-behind</a><br>
+  • Consideraciones de compostaje industrial y limitaciones de bioplásticos:  
+  👉 <a href="https://www.mcgill.ca/oss/article/environment-general-science/breaking-down-bioplastics-benefits-and-problems" target="_blank">https://www.mcgill.ca/oss/article/environment-general-science/breaking-down-bioplastics-benefits-and-problems</a>
+         </p>
+      </div>
+    </div>
+  </div>
+</div> 
+
+
+<div class="modal fade" id="modal4" tabindex="-1" aria-labelledby="modal4Label" aria-hidden="true">
+  <div class="modal-dialog modal-lg"> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modal4Label">Tomatodos sin PVA: alternativas responsables</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center mb-3">
+          <img src="{% static 'img/tomatodosinpva.jpg' %}" class="img-fluid rounded" alt="Tomatodos sin PVA" style="max-width: 400px;">
+        </div>
+        <p>
+          Un “tomatodo sin PVA” se refiere a botellas reutilizables, envases o recipientes de bebida que no emplean el polímero soluble PVA en su estructura ni recubrimientos. En su lugar, se utilizan materiales más tradicionales o emergentes que ofrecen mayor confiabilidad y menor riesgo ambiental.
+        </p>
+        <p><strong>Ventajas de usar tomatodos sin PVA:</strong></p>
+        <ul>
+          <li><strong>Durabilidad y reutilización efectiva:</strong> materiales como acero inoxidable, vidrio o bioplásticos (PLA, PHA) mantienen integridad estructural aún con uso repetido.</li>
+          <li><strong>Sin residuos plásticos disueltos:</strong> al no depender de polímeros solubles, se elimina la posibilidad de que fragmentos finos escapen al ambiente.</li>
+          <li><strong>Más seguridad química:</strong> los tomatodos pueden certificarse como “libres de BPA” u otros aditivos riesgosos, lo que brinda mayor confianza al consumidor. Por ejemplo, muchos fabricantes indican que sus botellas son “BPA free” para garantizar seguridad. :contentReference[oaicite:1]{index=1}</li>
+          <li><strong>Transparencia en el ciclo de vida:</strong> al conocer el material base (acero, vidrio, bioplástico), es más fácil trazar su disposición final, reciclaje o compostaje.</li>
+          <li><strong>Estética y funcionalidad:</strong> pueden combinarse con diseños atractivos, aislamiento térmico, tapas seguras, sellos herméticos y sistemas reutilizables modernos.</li>
+        </ul>
+        <p>
+          <strong>Materiales comunes para tomatodos sin PVA:</strong>
+        </p>
+        <ul>
+          <li><strong>Acero inoxidable:</strong> resistente, no reacciona con líquidos, buena opción para bebidas frías y calientes.</li>
+          <li><strong>Vidrio:</strong> limpio, neutro, pero puede ser frágil si no está protegido.</li>
+          <li><strong>Bioplásticos certificados:</strong> como PLA (ácido poliláctico) o PHA, diseñados para degradarse bajo condiciones controladas.</li>
+          <li><strong>Plásticos libres de PVA y aditivos nocivos:</strong> algunas botellas usan resinas plásticas tradicionales sin el polímero soluble, y muchos clientes buscan versiones “libre de PVA” o “resinas fáciles de reciclar”.</li>
+        </ul>
+        <p>
+          <strong>Consideraciones importantes:</strong>  
+          - Que un tomatodo sea “sin PVA” no garantiza degradabilidad universal: por ejemplo, un bioplástico puede necesitar compostaje industrial.  
+          - Revisa certificaciones (ASTM D6400, EN 13432, etc.) cuando se use bioplástico.  
+          - Lavar correctamente, evitar golpes fuertes y exponer al calor le ayuda a alargar la vida útil.  
+        </p>
+        <hr>
+        <p class="small text-muted">
+          <strong>Fuente(s) confiable(s):</strong><br>
+          • Sitios oficiales de fabricantes que declaran “libre de BPA” en sus tomatodos, como catalogaciones actuales:  
+          👉 <a href="https://www.calcograf.com/catalogos/tomatodos2024/tomatodos2024/" target="_blank">https://www.calcograf.com/catalogos/tomatodos2024/tomatodos2024/</a><br>
+          • Blogs técnicos sobre plásticos libres de BPA y alternativas limpias:  
+          👉 <a href="https://rimoplasticas.com/blog/plastico-libre-de-bpa/" target="_blank">https://rimoplasticas.com/blog/plastico-libre-de-bpa/</a><br>
+          • Artículos sobre materiales usados en tomatodos promocionales y sus plásticos (polipropileno, PET, PVC) en la industria de promociones:  
+          👉 <a href="https://plastiflan.com.ec/tomatodos-el-articulo-promocional-ideal/" target="_blank">https://plastiflan.com.ec/tomatodos-el-articulo-promocional-ideal/</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  
+</div>
+ 

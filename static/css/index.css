@@ -1,0 +1,52 @@
+
+.bienvenida {
+  background: linear-gradient(90deg, #5b3636, #6b3e4e);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 50px;
+  min-height: 90vh;
+  width: 100%;
+}
+
+.bienvenida-texto h1 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.bienvenida-texto .subtitulo {
+  letter-spacing: 2px;
+  font-size: 2rem;
+  color: #d1c0c0;
+}
+
+.bienvenida-texto .descripcion {
+  margin-top: 20px;
+  font-size: 2rem;
+  color: #f1f1f1;
+}
+
+.bienvenida-img img {
+  position: relative;
+  z-index: 2; /* Imagen encima del fondo */
+  max-height: 600px;
+  object-fit: cover;
+}
+
+
+  .splitting .char {
+  display: inline-block;
+  animation: slide-in 0.8s cubic-bezier(.5, 0, .5, 1) both;
+  animation-delay: calc(60ms * var(--char-index));
+  color: #fff;
+  text-shadow: 2px 2px 4px #080100, 4px 4px 8px #3e2a03;
+  font-weight: bold;
+}
+
+/* Animación */
+@keyframes slide-in {
+  from {
+    transform: translateY(-1em) rotate(-0.5turn) scale(0.5);
+    opacity: 0;
+  }
+}
+

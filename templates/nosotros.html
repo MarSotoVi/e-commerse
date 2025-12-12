@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contenidos %}
+
+<style>
+  /* Ajustes generales de la sección */
+  .nosotros-section {
+    background-color: #ffffff;
+    color: #000000;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden
+  }
+
+  /* Quitar margen a filas y columnas */
+  .nosotros-section .row {
+    margin: 0 !important;
+  }
+
+  /* Mapa con borde degradado */
+  .mapa-container iframe {
+    /* Difuminado hacia afuera: sombra con colores café a naranja */
+    box-shadow: 0 0 20px 5px rgba(139,69,19,0.5),   /* café */
+                0 0 40px 10px rgba(255,165,0,0.4),  /* naranja */
+                0 0 60px 15px rgba(255,140,0,0.3);  /* naranja más suave */
+    border-radius: 15px;
+  }
+
+  /* Frases */
+  .frase p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  /* Espaciado entre iconos y texto */
+  .icon-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  
+
+  @media (max-width: 768px) {
+    .nosotros-img {
+      max-width: 100%;
+      margin-bottom: 20px;
+    }
+    .mapa-container iframe {
+      height: 300px;
+    }
+  }
+</style>
+
+<section class="nosotros-section py-5 ">
+  <!-- Título centrado -->
+  <div class="container-fluid text-center mb-5" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+    <h1>Sobre Nosotros <i class="bi bi-emoji-smile"></i></h1>
+  </div>
+
+  <!-- Primera fila: Imagen izquierda, frase derecha -->
+  <div class="container-fluid px-0">
+    <div class="row align-items-center">
+        <div class="col-md-6 text-center mapa-container" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d237.9461492574623!2d-66.1553487096919!3d-17.40514512351636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sbo!4v1759753225397!5m2!1ses-419!2sbo" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      
+
+      <!-- Frase y enlaces -->
+      <div class="col-md-6 px-4 frase" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+        <p>🌸 Somos {{ empresa.nombre }}, comprometidos con brindar la mejor experiencia y calidad en nuestros servicios. Nuestra frase y misión nos guían cada día. 🌿</p>
+
+        <!-- Ubicación -->
+        <div class="icon-text mb-2">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>{{ empresa.ubicacion }}</span>
+        </div>
+        <div class="mb-3">
+          <a href="https://www.google.com/maps/search/{{ empresa.ubicacion|urlencode }}" target="_blank">Ver en Maps</a>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="icon-text mb-2">
+          <i class="bi bi-whatsapp"></i>
+          <span>64891051</span>
+        </div>
+        <div class="mb-3">
+          <a href="https://wa.me/64891051?text=Quisiera%20consultar%20algo%20por%20favor..." target="_blank">Enviar WhatsApp</a>
+        </div>
+        <p>🌷 Flora nace del esfuerzo de una familia que sueña con crecer y ofrecer lo mejor a su comunidad. <br>
+             Hoy, damos un paso hacia la innovación con un sistema en línea <br>
+              que combina nuestros productos con contenido útil, como consejos y tips para tu vida diaria. 🌼 <br></p>
+        <p>🕘 Horarios: todos los días de 9 am a 6 pm</p>
+      
+      </div>
+    </div>
+  </div>
+</section>
+ <section class="py-5" style="background-color: #f9f5f2;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4" style="color: #3e2723;">💳 Formas de Pago y Políticas</h2>
+    <p class="text-muted mb-5">
+      En <strong>Flora</strong> buscamos ofrecerte una experiencia de compra segura, transparente y flexible.  
+      A continuación te detallamos nuestras opciones de pago y condiciones:
+    </p>
+
+    <div class="row justify-content-center g-4">
+
+      <!-- Pago completo -->
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100">
+          <h4 class="fw-bold text-success mb-3">💸 Pago Completo</h4>
+          <p>
+            Realiza el pago total del pedido y envíanos tu comprobante por 
+            <a href="https://wa.me/59164891051?text=Hola%2C%20quisiera%20enviar%20mi%20comprobante%20de%20pago." target="_blank" class="text-decoration-none text-success fw-bold">WhatsApp</a>.
+            Así podremos preparar tu envío de inmediato.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pago parcial -->
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100">
+          <h4 class="fw-bold text-warning mb-3">💰 Pago Parcial</h4>
+          <p>
+            Si lo prefieres, puedes abonar un <strong>porcentaje del total</strong> al momento del pedido.
+            El saldo se cancela al recibir o recoger el producto en tienda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Delivery -->
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100">
+          <h4 class="fw-bold text-primary mb-3">🚚 Envíos y Delivery</h4>
+          <p>
+            Si necesitas servicio de delivery, coordina directamente por 
+            <a href="https://wa.me/59164891051?text=Hola%2C%20quisiera%20coordinar%20mi%20delivery%20por%20favor." target="_blank" class="text-decoration-none text-primary fw-bold">WhatsApp</a>,
+            enviando tu comprobante de pago y dirección de entrega.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Políticas -->
+    <div class="mt-4">
+      <h4 class="fw-bold mb-3" style="color: #3e2723;">📋 Políticas de Compra</h4>
+      <ul class="list-unstyled text-muted">
+        <li>• Una vez entregado el producto, <strong>no se aceptan devoluciones</strong>.</li>
+        <li>• Si desea cancelar su pedido antes del envío, podrá solicitar la devolución de su dinero presentando su comprobante de pago.</li>
+        <li>• Todos los pagos deben realizarse mediante los métodos autorizados por <strong>Flora</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

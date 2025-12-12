@@ -1,0 +1,27 @@
+{% load static %}
+{% block extra_css %}
+   <link rel="stylesheet" href="{% static 'css/categoria_slider.css' %}">
+{% endblock %}
+
+    
+<div class="swiper mySwiper bg-white py-3" style="height: 200px;">
+  <h3 class="text-center mb-4">Categorias disponibles</h3>
+  <div class="swiper-wrapper">
+    {% for categoria in categorias %}
+      <div class="swiper-slide text-center">
+        <a href="{% url 'ver_productos' categoria.id %}" class="categoria-item">
+          {% if categoria.imagen %}
+            <img src="{{ categoria.imagen.url }}" alt="{{ categoria.nombre }}">
+          {% else %}
+            <div class="no-imagen">Imagen no disponible</div>
+          {% endif %}
+          <p>{{ categoria.nombre }}</p>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Botones de navegación -->
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>

@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="splitting" data-splitting="chars">📦 Mis compras</h2>
+    <style>
+  .splitting .char {
+  display: inline-block;
+  animation: slide-in 0.8s cubic-bezier(.5, 0, .5, 1) both;
+  animation-delay: calc(60ms * var(--char-index));
+  color: #fff;
+  text-shadow: 2px 2px 4px #080100, 4px 4px 8px #3e2a03;
+  font-weight: bold;
+}
+
+/* Animación */
+@keyframes slide-in {
+  from {
+    transform: translateY(-1em) rotate(-0.5turn) scale(0.5);
+    opacity: 0;
+  }
+}
+
+</style>
+
+    {% if ordenes %}
+        {% for orden in ordenes %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>
+                    Orden #{{ orden.id }} - Fecha: {{ orden.fecha_creacion|date:"d/m/Y H:i" }} - Total: Bs {{ orden.total }}
+                </span>
+                <!-- Botón de estado -->
+        {% if orden.estado == 'pendiente' %}
+            <span class="btn btn-sm btn-warning disabled">Pendiente</span>
+        {% elif orden.estado == 'aceptado' %}
+            <span class="btn btn-sm btn-success disabled">Aceptada</span>
+        {% endif %}
+                <!-- Botón para abrir modal -->
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#detalleOrdenModal{{ orden.id }}">
+                    Ver detalle
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal de detalle de orden -->
+        <div class="modal fade" id="detalleOrdenModal{{ orden.id }}" tabindex="-1" aria-labelledby="detalleOrdenLabel{{ orden.id }}" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content" id="orden-content-{{ orden.id }}">
+              <div class="modal-header">
+                <h5 class="modal-title" id="detalleOrdenLabel{{ orden.id }}">Detalle Orden #{{ orden.id }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                  <p><strong>Cliente:</strong> {{ orden.cliente.username }}</p>
+                  <p><strong>Fecha:</strong> {{ orden.fecha_creacion|date:"d/m/Y H:i" }}</p>
+
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal (Bs)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for item in orden.productos.all %}
+                      <tr>
+                        <td>{{ item.producto.nombre }}</td>
+                        <td>{{ item.cantidad }}</td>
+                        <td>{{ item.subtotal }}</td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+
+                  <p class="fw-bold text-end">Total: Bs {{ orden.total }}</p>
+                  <p><strong>Tipo de pago:</strong> {{ orden.get_tipo_pago_display }}</p>
+
+
+                  {% if orden.comprobante_pago %}
+                  <div class="text-center my-3">
+                    <p>Comprobante de pago:</p>
+                    <img src="{{ orden.comprobante_pago.url }}" alt="Comprobante de pago" style="max-width:150px;">
+                  </div>
+                  {% endif %}
+
+                  <div class="text-center mt-3" style="font-style:italic; font-size:12px;">
+                    🌸 Gracias por confiar en Flora Ecommerce. ¡Esperamos verte de nuevo pronto! 🌿
+                  </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-success" onclick="descargarOrden('{{ orden.id }}')">📥 Descargar recibo</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">Aún no has realizado ninguna compra.</div>
+    {% endif %}
+</div>
+
+<!-- html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+function descargarOrden(ordenId) {
+    const elemento = document.getElementById('orden-content-' + ordenId);
+    html2canvas(elemento).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'recibo_orden_' + ordenId + '.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+</script>
+{% endblock %}

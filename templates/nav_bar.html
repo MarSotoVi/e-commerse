@@ -1,0 +1,158 @@
+{% load static %}
+
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/sub_menu.css' %}">
+    {% endblock %}
+<nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand melting-text" href="{% url 'index' %}">
+              Ecommerce Flora
+            </a>
+            <style>
+  .melting-text {
+    font-size: 1.8rem; /* tamaño más discreto para navbar */
+    font-weight: bold;
+    text-transform: uppercase;
+    position: relative;
+    animation: melt 3s infinite ease-in-out;
+    background: linear-gradient(90deg, #ff6f61, #ffbd44, #ff6f61);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.melting-text::before,
+.melting-text::after {
+    content: 'Ecommerce Flora'; /* <-- usa tu texto real */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6f61, #ffbd44, #ff6f61);
+    -webkit-background-clip: text;
+    color: transparent;
+    z-index: -1;
+    transform: scaleY(1);
+    opacity: 0.5;
+    animation: drip 3s infinite ease-in-out;
+}
+
+.melting-text::after {
+    filter: blur(10px);
+    opacity: 0.3;
+}
+
+/* Animaciones */
+@keyframes melt {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(5px); /* más suave para navbar */
+    }
+}
+
+@keyframes drip {
+    0%, 100% {
+        transform: scaleY(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scaleY(1.2);
+        opacity: 0.7;
+    }
+}
+
+            </style>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <!-- Dropdown Categorías -->
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="categoriasDropdown"
+                      role="button" data-bs-toggle="dropdown">
+                      CATEGORÍAS
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="categoriasDropdown">
+                      {% for c in categorias %}
+                        <li class="{% if c.subcategorias.exists %}dropdown-submenu{% endif %}">
+                          <a class="dropdown-item" href="{% url 'ver_productos' c.id %}">
+                            {{ c.nombre|title }}
+                          </a>
+
+                          {% if c.subcategorias.exists %}
+                            <ul class="dropdown-menu">
+                              {% for sub in c.subcategorias.all %}
+                                <li>
+                                  <a class="dropdown-item" href="{% url 'ver_productos' sub.id %}">
+                                    {{ sub.nombre|title }}
+                                  </a>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </li>                    
+                  <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index' %}#ofertas">OFERTAS DEL MES</a>
+                  </li>
+
+                  <li class="nav-item"><a class="nav-link" href="{% url 'nosotros' %}">SOBRE NOSOTROS</a></li>
+                  <li class="nav-item"><a class="nav-link" data-bs-toggle="modal" data-bs-target="#politicamodal">POLÍTICA DE COMPRA</a></li>
+            
+                
+
+                  
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    {% if request.user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link fst-italic" href="#">Hola, {{ user.username }}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fst-italic" href="{% url 'logout' %}">Cerrar sesión</a>
+                        </li>
+                        <li class="nav-item">
+  <a class="nav-link fst-italic" href="{% url 'editar_usuario' %}">Editar información</a>
+</li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link fst-italic" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Inicia sesión / Regístrate</a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <a href="{% url 'ver_carrito' %}" id="btn-navbar-cart" class="cart-icon ms-3">
+                  <i class="bi bi-cart3"></i>
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {{ total_items_carrito }}
+                  </span>
+                </a>
+                <li class="nav-item position-relative">
+  <a href="{% url 'productos_comprados' %}" id="btn-navbar-orders" class="cart-icon ms-3">
+    <i class="bi bi-bag"></i>  
+  </a>
+</li>
+
+                </li>
+
+                <!-- Contenedor donde aparecerá el alert -->
+                <div id="alert-container" class="position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 9999;"></div>
+
+            </div>
+        </div>
+    </nav>
+
+
+
+<!-- CSS para submenú -->
+
+
+
+

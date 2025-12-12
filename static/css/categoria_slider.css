@@ -1,0 +1,54 @@
+
+  .categoria-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .categoria-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+  }
+
+  .no-imagen {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #555;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #aaa;
+  }
+
+  .categoria-item p {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .swiper {
+    background: #fff;
+  }
+
+.categoria-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: all 0.3s ease; /* animación suave */
+}
+
+.categoria-item:hover img {
+  transform: scale(1.1); /* agranda */
+}
+
+.categoria-item:hover {
+  transform: translateY(-5px); /* se mueve un poquito arriba */
+}

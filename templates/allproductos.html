@@ -1,0 +1,176 @@
+{% load static %}
+<!-- Sección: Todos los Productos 
+<section class="container my-5">
+  <h3 class="text-center mb-4">Todos los Productos</h3>
+
+  
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      {% for p in productos %}
+      <div class="swiper-slide">
+        <div class="card h-100 position-relative shadow-sm" style="border-radius: 0.8rem; max-width: 180px; margin: auto;">
+          
+          {% if p.esta_oferta %}
+          <span class="position-absolute top-0 start-0 m-1 badge bg-warning text-dark">OFERTA</span>
+          {% endif %}
+          
+          <img class="card-img-top img-hover"
+               src="{% if p.imagen_principal %}{{ p.imagen_principal.url }}{% else %}{% static 'img/portada.png' %}{% endif %}"
+               {% if p.imagen_secundaria %}data-hover="{{ p.imagen_secundaria.url }}"{% endif %}
+               alt="{{ p.nombre }}"
+               style="height:180px; object-fit:contain; border-top-left-radius:0.8rem; border-top-right-radius:0.8rem;">
+          
+          <div class="card-body text-center p-2">
+            <h6 class="card-title mb-1">{{ p.nombre }}</h6>
+            {% if p.esta_oferta %}
+              <p class="card-text mb-0 small text-muted text-decoration-line-through">Bs. {{ p.precio }}</p>
+              <p class="card-text fw-bold text-warning mb-2">Bs. {{ p.precio_oferta }}</p>
+            {% else %}
+              <p class="card-text fw-bold mb-2">Bs. {{ p.precio }}</p>
+            {% endif %}
+            <div class="d-flex justify-content-center gap-1">
+              <button class="btn btn-outline-primary btn-sm" onclick="abrirDetalleModal('{{ p.id }}')">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-warning btn-sm" onclick="abrirCarritoModal('{{ p.id }}')">
+                <i class="bi bi-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+<script>
+  var swiper = new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    slidesPerGroup: 1,
+    grid: {
+      rows: 2,
+      fill: "row",
+    },
+    loop: false,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      576: { slidesPerView: 2, slidesPerGroup: 2 },
+      768: { slidesPerView: 3, slidesPerGroup: 3 },
+      992: { slidesPerView: 4, slidesPerGroup: 4 },
+      1200: { slidesPerView: 5, slidesPerGroup: 5 },
+    },
+  });
+</script> -->
+<!-- Sección: Todos los Productos -->
+ <style>
+  /* 🔹 Evita que Isotope deforme los cards */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.grid .game-item {
+  flex: 0 0 auto;
+  width: calc(16.66% - 10px); /* 6 columnas aprox (lg) */
+  margin: 5px;
+}
+
+@media (max-width: 992px) {
+  .grid .game-item {
+    width: calc(25% - 10px); /* 4 columnas */
+  }
+}
+
+@media (max-width: 768px) {
+  .grid .game-item {
+    width: calc(33.33% - 10px); /* 3 columnas */
+  }
+}
+
+</style>
+<section class="container my-5">
+  <h3 class="text-center mb-4">Todos los Productos</h3>
+
+  <!-- Swiper -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      {% for p in productos %}
+      <div class="swiper-slide grid" style="width:auto;">
+        <div class="card h-100 position-relative shadow-sm" style="border-radius: 0.8rem; max-width: 180px; margin: auto;">
+          
+          {% if p.esta_oferta %}
+          <span class="position-absolute top-0 start-0 m-1 badge bg-warning text-dark">OFERTA</span>
+          {% endif %}
+          
+          <img class="card-img-top img-hover"
+               src="{% if p.imagen_principal %}{{ p.imagen_principal.url }}{% else %}{% static 'img/portada.png' %}{% endif %}"
+               {% if p.imagen_secundaria %}data-hover="{{ p.imagen_secundaria.url }}"{% endif %}
+               alt="{{ p.nombre }}"
+               style="height:180px; object-fit:contain; border-top-left-radius:0.8rem; border-top-right-radius:0.8rem;">
+          
+          <div class="card-body text-center p-2">
+            <h6 class="card-title mb-1">{{ p.nombre }}</h6>
+            {% if p.esta_oferta %}
+              <p class="card-text mb-0 small text-muted text-decoration-line-through">Bs. {{ p.precio }}</p>
+              <p class="card-text fw-bold text-warning mb-2">Bs. {{ p.precio_oferta }}</p>
+            {% else %}
+              <p class="card-text fw-bold mb-2">Bs. {{ p.precio }}</p>
+            {% endif %}
+            <div class="d-flex justify-content-center gap-1">
+              <button class="btn btn-outline-primary btn-sm" onclick="abrirDetalleModal('{{ p.id }}')">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-warning btn-sm" onclick="abrirCarritoModal('{{ p.id }}')">
+                <i class="bi bi-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <!-- Paginación -->
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+<script>
+  var swiper = new Swiper(".mySwiper", {
+    slidesPerView: 'auto', // inicial, cambiar según pantalla
+    spaceBetween: 20,
+    slidesPerGroup: 1,
+    loop: false,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      576: { slidesPerView: 2 },
+      768: { slidesPerView: 3 },
+      992: { slidesPerView: 4 },
+      1200: { slidesPerView: 5 },
+    },
+  });
+</script>

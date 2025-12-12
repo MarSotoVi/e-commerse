@@ -1,0 +1,134 @@
+{% load static %}
+
+<div class="modal-header">
+  <h5 class="modal-title">🛒 Resumen de tu compra</h5>
+  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+  <!-- Formulario completo que envía POST -->
+  <form method="post" enctype="multipart/form-data" action="{% url 'pagar' %}">
+    {% csrf_token %}
+
+    <!-- Nombre del usuario -->
+    <p><strong>Cliente:</strong> {{ usuario.username }}</p>
+
+    <!-- Tabla de productos -->
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio Unitario</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in productos_carrito %}
+        <tr>
+          <td>{{ item.producto.nombre }}</td>
+          <td>{{ item.cantidad }}</td>
+          <td>Bs {{ item.producto.precio_final }}</td>
+          <td>Bs {{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p class="fw-bold text-end fs-5">Total: Bs {{ total_carrito }}</p>
+
+    <!-- QR de pago -->
+    <div class="text-center my-3">
+      <p>Puedes pagar por QR y enviar el comprobante</p>
+      <img src="{{ empresa.qr.url }}" alt="QR de pago" class="img-fluid rounded-3 shadow-sm" style="max-width: 200px;">
+    </div>
+
+    <div class="mb-3">
+  <label class="form-label fw-bold">Selecciona el tipo de pago:</label>
+  {% for radio in form.tipo_pago %}
+    <div class="form-check">
+      {{ radio.tag }}
+      <label class="form-check-label">{{ radio.choice_label }}</label>
+    </div>
+  {% endfor %}
+  {% if form.tipo_pago.errors %}
+    <div class="text-danger small">{{ form.tipo_pago.errors }}</div>
+  {% endif %}
+</div>
+    <!-- Campo obligatorio para subir comprobante -->
+    <div class="mb-3">
+      <label for="id_comprobante_pago" class="form-label">Adjuntar comprobante de pago:</label>
+      {{ form.comprobante_pago }}
+      {% if form.comprobante_pago.errors %}
+        <div class="text-danger small">{{ form.comprobante_pago.errors }}</div>
+      {% endif %}
+    </div>
+    <section class="py-5" style="background-color: #f9f5f2;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4" style="color: #3e2723;">💳 Formas de Pago y Políticas</h2>
+    <p class="text-muted mb-5">
+      En <strong>Flora</strong> buscamos ofrecerte una experiencia de compra segura, transparente y flexible.  
+      A continuación te detallamos nuestras opciones de pago y condiciones:
+    </p>
+
+    <div class="row justify-content-center g-4">
+
+      <!-- Pago completo -->
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100">
+          <h4 class="fw-bold text-success mb-3">💸 Pago Completo</h4>
+          <p>
+            Realiza el pago total del pedido y envíanos tu comprobante por 
+            <a href="https://wa.me/59164891051?text=Hola%2C%20quisiera%20enviar%20mi%20comprobante%20de%20pago." target="_blank" class="text-decoration-none text-success fw-bold">WhatsApp</a>.
+            Así podremos preparar tu envío de inmediato.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pago parcial -->
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100">
+          <h4 class="fw-bold text-warning mb-3">💰 Pago Parcial</h4>
+          <p>
+            Si lo prefieres, puedes abonar un <strong>porcentaje del total</strong> al momento del pedido.
+            El saldo se cancela al recibir o recoger el producto en tienda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Delivery -->
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm rounded-4 bg-white h-100">
+          <h4 class="fw-bold text-primary mb-3">🚚 Envíos y Delivery</h4>
+          <p>
+            Si necesitas servicio de delivery, coordina directamente por 
+            <a href="https://wa.me/59164891051?text=Hola%2C%20quisiera%20coordinar%20mi%20delivery%20por%20favor." target="_blank" class="text-decoration-none text-primary fw-bold">WhatsApp</a>,
+            enviando tu comprobante de pago y dirección de entrega.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Políticas -->
+    <div class="mt-4">
+      <h4 class="fw-bold mb-3" style="color: #3e2723;">📋 Políticas de Compra</h4>
+      <ul class="list-unstyled text-muted">
+        <li>• Una vez entregado el producto, <strong>no se aceptan devoluciones</strong>.</li>
+        <li>• Si desea cancelar su pedido antes del envío, podrá solicitar la devolución de su dinero presentando su comprobante de pago.</li>
+        <li>• Todos los pagos deben realizarse mediante los métodos autorizados por <strong>Flora</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+    <button type="submit" class="btn btn-success w-100">Confirmar Pedido</button>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Salir</button>
+</div>

@@ -1,0 +1,42 @@
+
+<section class="ofertas-mes py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center">Ofertas del Mes</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+      {% for p in productos_oferta %}
+      <div class="col">
+        <div class="card h-100" data-aos="flip-left">
+          <!-- Imagen con cambio al pasar el cursor -->
+          <img class="card-img-top img-hover" 
+               src="{{ p.imagen_principal.url }}" 
+               data-hover="{{ p.imagen_secundaria.url }}" 
+               alt="{{ p.nombre }}">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ p.nombre }}</h5>
+            <p class="card-text">${{ p.precio }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<style>
+.img-hover {
+  transition: 0.3s ease-in-out;
+}
+.img-hover:hover {
+  cursor: pointer;
+}
+</style>
+
+<script>
+document.querySelectorAll('.img-hover').forEach(img => {
+  const original = img.src;
+  const hover = img.dataset.hover;
+  if (hover) {
+    img.addEventListener('mouseover', () => img.src = hover);
+    img.addEventListener('mouseout', () => img.src = original);
+  }
+});
+</script>

@@ -1,0 +1,26 @@
+/* --- Submenú --- */
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu > .dropdown-menu {
+    top: 0;
+    left: 100%;
+    margin-left: 0.1rem;
+    display: none;
+    position: absolute;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* Hover solo para dispositivos con mouse (escritorio) */
+    .dropdown-submenu:hover > .dropdown-menu {
+        display: block;
+    }
+}
+
+.dropdown-submenu > a::after {
+    content: "▶";
+    float: right;
+    margin-left: 5px;
+    font-size: 0.7rem;
+}

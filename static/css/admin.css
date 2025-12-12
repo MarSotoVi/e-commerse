@@ -1,0 +1,30 @@
+.custom-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #7b4a2a; /* café castaño */
+  padding: 10px 20px;
+}
+
+/* Título a la izquierda */
+.custom-navbar .left-title h1 {
+  color: #fff;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* Enlaces a la derecha */
+.custom-navbar .right-links a {
+  color: #f5f5f5;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px; /* espacio entre icono y texto */
+}
+
+.custom-navbar .right-links a:hover {
+  text-decoration: underline;
+}

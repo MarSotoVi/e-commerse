@@ -1,0 +1,191 @@
+
+
+/* llamar a los estilos de font face */
+@font-face {
+    font-family: 'Oswald';
+    src: url("{% static 'fonts/oswald/Oswald-VariableFont_wght.ttf' %}") format('truetype');
+    font-weight: 200 700; /* abarca todos los grosores */
+    font-style: normal;
+}
+
+.text-white{
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+/* Barra superior */
+.top-bar {
+    background: black;
+    color: white;
+    padding: 3px 0;
+    font-size: 0.9rem;
+}
+.search-input {
+    border-radius: 20px;
+    padding: 5px 15px;
+    border: none;
+    width: 200px;
+}
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 5px gold;
+}
+
+/* Menú principal */
+nav.navbar {
+    background-color: #5b3636;
+}
+.navbar-brand {
+    font-weight: bold;
+    font-size: 2.5rem;
+    color: white !important;
+}
+.navbar-nav .nav-link {
+    color: white !important;
+    margin: 0 8px;
+    font-size: 0.9rem; /* tamaño de letra del menú */
+}
+.navbar-nav .nav-link:hover {
+    color: gold !important;
+}
+
+/* Carrito */
+.cart-icon {
+    font-size: 1.5rem;
+    color: white;
+    border: 2px solid gold;
+    border-radius: 50%;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+}
+.cart-icon:hover {
+    background: gold;
+    color: black;
+    transform: scale(1.2);
+}
+
+/* Estilo para iconos de redes sociales */
+.social-icon {
+    font-size: 1.5rem;
+    color: white;
+    border-radius: 50%;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.social-icon:hover {
+    background: gold;
+    color: black;
+    transform: scale(1.2);
+}
+
+.navbar-nav .dropdown-menu .dropdown-item:hover {
+    background-color: #5b3636; /* mismo color café al pasar mouse */
+    color: white;
+}
+
+/* modal del inicio de sesion */
+
+.glass-card > img.img-fluid:first-child {
+    pointer-events: auto; 
+    width: 100%;
+    display: block;
+    border-radius: 20px 20px 0 0; /* bordes redondeados arriba */
+}
+/* Estilo para la tarjeta del modal */
+.glass-card {
+    position: relative;
+    background: url("../img/login.png") no-repeat center center;
+    background-size: cover;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 2rem;
+}
+
+/* Contenedor de formularios */
+.formulario-container {
+    position: relative;
+    color: white; /* texto en blanco */
+    z-index: 5;
+}
+
+/* Inputs y textareas */
+.formulario-container input {
+    color: white; /* texto ingresado en blanco */
+    background: rgba(255, 255, 255, 0.1); /* fondo semi-transparente */
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
+}
+
+.formulario-container input::placeholder {
+    color: rgba(255, 255, 255, 0.5); /* placeholder semitransparente */
+}
+
+/* Etiquetas */
+.formulario-container label {
+    color: white;
+}
+
+/* Botones */
+.login-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    color: black;
+    border-color: white;
+}
+
+/* Iconos dentro de input-group */
+.input-group-text {
+    background: transparent;
+    color: white;
+    border: none;
+}
+
+/* Diseño de footer */
+
+/* Fondo negro general y texto blanco */
+.footer-dark {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Títulos y párrafos */
+.footer-dark h5,
+.footer-dark p {
+  color: #fff;
+}
+
+/* Links blancos */
+.footer-dark a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-dark a:hover {
+  color: #ccc; /* Gris claro al pasar el mouse */
+}
+
+/* Redes sociales */
+.footer-dark .btn-link {
+  color: #fff;
+}
+
+.footer-dark .btn-link:hover {
+  color: #ccc;
+}
+
+/* Copyright */
+.footer-dark .copyright {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}

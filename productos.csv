@@ -1,0 +1,133 @@
+id,nombre,precio,esta_oferta,precio_oferta,favorito,stock,estado,descripcion,sku,categoria,imagen_principal,imagen_secundaria,video
+3,Tomatodo sport,85.00,True,70.00,False,15,True,"🥤 Tomatodo Sport Térmico de 500 ml 
+
+✅ Características principales:
+
+- Capacidad ideal de 500 ml: Perfecta para llevar al gimnasio, a la oficina o en salidas cortas sin ocupar mucho espacio.
+
+- Aislamiento térmico de doble pared: Mantiene tus bebidas frías hasta 12 horas o calientes hasta 6 horas, gracias a su tecnología de aislamiento al vacío.
+
+- Material resistente y libre de BPA: Fabricado con acero inoxidable de alta calidad, no retiene olores ni sabores.
+
+- Tapa deportiva antifugas: Con boquilla abatible y cierre hermético, evita derrames incluso en movimiento.
+
+- Diseño ergonómico y antideslizante: Fácil de sujetar con una mano y compatible con la mayoría de portabotellas.
+
+- Fácil de limpiar: Componentes desmontables que facilitan una limpieza profunda.",,Tomatodos,/media/productos/10.jpg,/media/productos/54.jpeg,/media/productos/videos/video1.mp4
+4,Lonchera termica de 2 pisos,55.00,False,48.00,False,15,True,erw,,Lonchera y Tapers,/media/productos/16.png,/media/productos/lonchera.webp,/media/productos/videos/loncheravideo.mp4
+7,Cepillo Flexible Antifriz,45.00,False,,False,5,True,"- Diseño anatómico y mango ergonómico para un manejo cómodo y eficiente.
+
+- Material antiestático que reduce el frizz en el cabello.
+
+- Cerdas suaves y firmes que facilitan el desenredado sin dañarlo.
+
+- Apto para uso en cabello seco o húmedo, ideal para el día a día.",,Cepillo y peineta de pelo,/media/productos/flefiblesecundaria.webp,/media/productos/flexible.jpg,
+8,Cepillo Desenredante Flexible,35.00,True,30.00,False,5,True,"- Sus púas flexibles de 2 cm con bolita protectora permiten un cepillado diario cómodo y fácil, dejan el cabello suave y flexible y masajean el cuero cabelludo protegiendo la fibra capilar.
+
+- Perfecto para cabello largo y cabello fino: especialmente indicado para pelo largo y muy largo. 
+
+- Favorece la microcirculación del cuero cabelludo, sus púas finas y largas con bolita protectora, masajean el cuero cabelludo, a la vez que desenredan el cabello con suavidad. Evita la rotura del pelo.",,Cepillo y peineta de pelo,/media/productos/f1.jpg,/media/productos/f3.jpg,
+9,Cepillo Redondo sin Puntas,18.00,False,,False,5,True,"- El Cepillo Deslía Redondo de Beter es un producto que ayuda a desenredar sin tirones. 
+
+- Está compuesto de púas flexibles en dos tamaños de acción suave, formato que ayuda a proteger las cutículas y evitar así la pérdida de cabellos.",,Cepillo y peineta de pelo,/media/productos/g.jpg,/media/productos/g1.jpg,
+10,Cepillo Wet Ovalado,28.00,False,,False,5,True,"- Separa suavemente nudos y enredos: los cepillos de cerdas normales desgarran y arrancan el cabello anudado en lugar de separarlo suavemente. 
+
+- Estos cepillos tienen las exclusivas cerdas IntelliFlex que se doblan y curvan para eliminar los nudos sin esfuerzo.",,Cepillo y peineta de pelo,/media/productos/h3.jpg,/media/productos/h4.jpg,
+11,Cepillo Brush Ceramica,18.00,False,,False,5,True,"- Secado rápido de cerámica: este Wet Brush Ceramic Speed Dry afloja suavemente los nudos mientras se seca con soplado sin tirar ni engancharse. 
+
+- Este cepillo de pelo ventilado ayuda a que el cabello se mantenga fuerte y saludable, mientras que el calentamiento de la placa de cerámica calienta rápidamente el cabello suave y brillante. 
+
+- En el momento en que lo uses, sentirás la diferencia.",,Cepillo y peineta de pelo,/media/productos/i.jpg,/media/productos/i1.jpg,
+12,Cepillo Rectangulo con Cerdas Suaves,25.00,False,,False,5,True,"- Desenredamiento suave: nuestros cepillos para el cabello para mujeres y hombres cuentan con cerdas suaves con punta de bola que son suaves en el cuero cabelludo y resistentes a los nudos, deslizándose a través del cabello sin tirar ni dolor. 
+
+- El cepillo desenredante está diseñado para evitar roturas y reducir el dolor de tirones. 
+
+-Mango ergonómico con material de gel suave y antideslizante garantiza un agarre seguro y un control equilibrado durante el peinado.",,Cepillo y peineta de pelo,/media/productos/j2.jpg,/media/productos/j1.jpg,
+13,Cepilllo con Cerdas de Nailon y Jabali,35.00,True,28.00,False,5,True,"- Cepillo para Masaje del Cuero Cabelludo Seco y Húmedo.
+
+- Cerdas de Nailon y Jabalí, Cepillo para Extensiones con Mango de Plástico, Tipo Peine Común",,Cepillo y peineta de pelo,/media/productos/k.png,/media/productos/k1.png,/media/productos/videos/Cepillo_Para_Masaje_Del_Cuero_Cabelludo_Seco_Y_Humedo_Con_Logot.mp4
+14,Cepillo de Madera de Bambu,48.00,False,,False,5,True,"- Peine de Bolsillo de Bambú Natural.
+
+-  Ideal para Masajes Capilares Chinos Hechos a Mano, 
+
+- Diseño cuadrado y ovalado",,Cepillo y peineta de pelo,/media/productos/l.png,/media/productos/l1.png,/media/productos/videos/Peine_De_Madera_Para_El_Cuero_CabelludoMini_Peine_PersonalizadoJ.mp4
+15,Tomatodo Termico con Tapa a Rosca,85.00,False,,True,5,True,"- Elegante diseño personalizable Botella DE AGUA DE ACERO INOXIDABLE.
+
+- A prueba de herrumbre Fácil de limpiar Frasco de vacío Botella termos",,Tomatodos,/media/productos/A1.png,/media/productos/a2.png,
+16,Vasos Termicos,78.00,False,,False,5,True,"- Vasos Termicos con Asa y Pajita.
+
+- Son portatiles de 40 oz.",,Tomatodos,/media/productos/b.png,/media/productos/b2.png,/media/productos/videos/Vasos_Personalizados_Con_LogotipoCon_Asa_Y_PajitaBotella_De_Agua.mp4
+17,Vaso de acero inoxidable.,65.00,True,60.00,False,5,True,"- Vaso termico de acero inoxidable. 
+
+- Ideal para cafe y mates. 
+
+- Facil lavado, por ahora no contamos con diseño personalizado.",,Tomatodos,/media/productos/c.png,/media/productos/c1.png,
+18,Vaso de Acero inoxidable de 500 ml.,75.00,False,,False,5,True,"- Vaso de acero inoxidable de 500 ml. 
+
+- Ideal para viajes, oficina.",,Tomatodos,/media/productos/d.png,/media/productos/d1.png,/media/productos/videos/Vaso_De_Acero_Inoxidable_De_Doble_Pared_Con_Logotipo_Personaliza.mp4
+19,Esponja Cerda Sintetica,15.00,False,,False,5,True,"- Esponja Redonda de ducha, ideal para niños y adultos. 
+
+- Fibra suave, no daña la piel. 
+
+- Mantiene la espuma por mucho tiempo.",,Productos de Ducha,/media/productos/a1_VXpLVxu.png,/media/productos/a2_xBugrVI.png,
+20,Esponja de Espuma de Poliuretano.,18.00,False,,False,5,True,"- Esponja material depoliuretano, idea para piel sensible. 
+
+- Tiene un coldador en la parte superior, ideal para adaptarse en cualquier lado.",,Productos de Ducha,/media/productos/b2_LbOZoa9.png,/media/productos/b1.png,
+21,Esponja de Fibra de Celulosa.,20.00,False,,False,5,True,"- Esponja de celulosa para pieles mixtas. 
+
+- Se dejan secar al sol.",,Productos de Ducha,/media/productos/c1_tPZnPDm.png,/media/productos/c_srVy1Ag.png,
+22,Esponja doble cara,15.00,False,,False,5,True,"- Esponja doble cara, suave y aspero. 
+
+- Soporte para la mano, para mayor comodidad.",,Productos de Ducha,/media/productos/d1_8q5xY1n.png,/media/productos/d3.png,
+23,Gorro de Ducha Impermiable.,10.00,False,,False,5,True,"- Gorro impermiable ideal para hombre y mujeres.
+
+- Para la ducha, para la cocina, con tamaño ideal para todo tipo de cabello (ondulado y liso).",,Productos de Ducha,/media/productos/a1_472UMHl.png,/media/productos/a.png,
+24,Gorro de Satin,38.00,False,,False,5,True,"- Gorro de satin un accesorio que evita el encrespamiento y la rotura capilar. 
+
+- Añade el gorro de satén a tu rutina de cuidados, ya que este increíble accesorio es capaz de reducir la rotura del cabello, evitar la aparición del encrespamiento (frizz). 
+
+- Así como preservar la humedad natural del pelo y todo ello mientras duermes.",,Productos de Ducha,/media/productos/b1_qqMDBIl.png,/media/productos/b_Td1L5lZ.png,
+25,Gorro de Microfibra para Secado de Cabello,12.00,False,,False,5,True,"- Gorro para secado de cabello de microfibra son las más absorbentes y ligeras, ideales para las que buscan un secado rápido y eficaz.
+
+- Esto ya que retienen mucha más agua que otros tejidos.",,Productos de Ducha,/media/productos/c1_LrUSn1g.png,/media/productos/c_8Xu7SRs.png,/media/productos/videos/gorro_tela.mp4
+26,Gorro de Plastico para Ducha,5.00,False,,False,10,True,"- Estos gorros para ducha están hechos de plástico duradero, no se desgarra durante el baño. 
+
+- No más preocupaciones por mojarte el cabello cada vez que te duchas. 
+
+- Multiuso, ducha, cocina, etc.",,Productos de Ducha,/media/productos/d1_ps2f58W.png,/media/productos/d_gjE6GYx.png,
+27,Lonchera Apiable con Compartimentos,75.00,False,,True,5,True,"- Caja Bento japonesa de bambú con compartimentos y utensilios, apilable.
+
+- Incluye bolsa de almuerzo para preparación de comidas, color negro.",,Lonchera y Tapers,/media/productos/a1_h8GgJ6q.png,/media/productos/a2_vI9f2C3.png,
+28,Lonchera 3 Pisos Portatil,75.00,False,,False,5,True,"- Lonchera cuadrada de acero inoxidable 304 para niños y adultos, contenedor de alimentos.
+
+- A prueba de fugas, portátil, multicapa, microondas",,Lonchera y Tapers,/media/productos/b_MvkDOA3.png,/media/productos/b1_j68qtmD.png,/media/productos/videos/bvideo.mp4
+29,Lonchera termica 3 divisiones.,55.00,False,,False,5,True,"- Lonchera termica de acero inoxidable con 3 divisiones. 
+
+- Facil de lavar, ideal para comida, postres, etc.",,Lonchera y Tapers,/media/productos/c1_47LYBPU.png,/media/productos/c1_tUNqDxE.png,/media/productos/videos/cvideo.mp4
+30,Lonchera Infantil con Vaso.,48.00,False,,False,5,True,- Lonchera y vaso infantil ideal para epocas escolares.,,Lonchera y Tapers,/media/productos/d_L5nsE2k.png,/media/productos/d3_bAFJxIC.png,
+31,Vienda Termica de 4 pisos.,150.00,False,,False,5,True,"- Vienda de acero inoxidable ideal para ensaladas.
+
+- De 4 tamaños 220 ml, 600 ml, 1500 ml, 2900 ml. 
+
+- Con tapa individual.",,Lonchera y Tapers,/media/productos/e2.png,/media/productos/e1.png,
+32,Taper Infantil con divisiones,45.00,False,,False,5,True,- Taper infantil de dos colores ideal para la estapa escolar de los niños.,,Lonchera y Tapers,/media/productos/f.png,/media/productos/f1.png,
+33,Encendedores a gas.,15.00,False,,False,5,True,"- Encendedores de cocina a gas. 
+
+- Facil de usar y evita quemaduras de mano.",,Articulos de cocina,/media/productos/a_Pr021tC.png,/media/productos/a1_NQmZJyR.png,/media/productos/videos/avideo.mp4
+34,Encendor Electrico.,25.00,False,,False,5,True,- Encendedor Electrico recargable.,,Articulos de cocina,/media/productos/b1_JNqDC3w.png,/media/productos/b2_hv4iE80.png,
+35,Mandil de Cocina.,35.00,False,,False,5,True,"- Los mandiles o delantales de cocina se usan principalmente para proteger la ropa de manchas y salpicaduras, mantener la higiene.
+
+- Evita la propagación de bacterias de la ropa al alimento, y como una forma de proteger al cuerpo de quemaduras, grasa caliente y para seguridad.",,Articulos de cocina,/media/productos/c3.png,/media/productos/c2.png,
+36,Base de Bambu,25.00,False,,False,5,True,"- Base de olla de bambú es resistente a, calor, olores, y agua gracias a su baja porosidad.
+
+- Uso para vasos tambien.",,Articulos de cocina,/media/productos/d_qR0T2qS.png,/media/productos/d1_DbashCq.png,/media/productos/videos/dvideo.mp4
+37,Fumigardor de 2 litros.,55.00,False,,False,5,True,"- Pulverizador con tanque de comprensión previa con capacidad de 2 litros. Especial para trabajos de fumigación de pequeña envergadura o aplicaciones muy puntales. 
+
+Uso doméstico y pulverizador manual.
+
+- Capacidad: Tiene una capacidad de 2 litros.",,Atomizadores y fumigadores,/media/productos/atomizadores.webp,/media/productos/atomizadores_teXbdkS.webp,
+38,Fumigador Naranja 2 Litros.,48.00,False,,False,2,True,"- Pulverizador con tanque de comprensión previa con capacidad de 2 litros. Especial para trabajos de fumigación de pequeña envergadura o aplicaciones muy puntales. 
+Uso doméstico.
+
+- Modo de uso: Pulverizadora Manual.
+- Capacidad: Tiene una capacidad de 2 litros.",,Atomizadores y fumigadores,/media/productos/b_eM4YI0K.png,/media/productos/b1_h5sgN5W.png,
